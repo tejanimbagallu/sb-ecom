@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -67,5 +68,10 @@ public class ProductController {
                         productId +
                         " has been deleted"
         );
+    }
+
+    @GetMapping("/public/products/search")
+    public List<Product> searchProducts(@RequestParam Long categoryId, @RequestParam BigDecimal minPrice, @RequestParam BigDecimal maxPrice) {
+        return productService.searchProducts(categoryId,minPrice,maxPrice);
     }
 }

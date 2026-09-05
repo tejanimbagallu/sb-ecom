@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -78,5 +79,10 @@ public class ProductServiceImpl implements ProductService {
                 );
 
         productRepository.delete(product);
+    }
+
+    @Override
+    public List<Product> searchProducts(Long categoryId, BigDecimal minPrice, BigDecimal maxPrice) {
+        return productRepository.searchProducts(categoryId, minPrice, maxPrice);
     }
 }

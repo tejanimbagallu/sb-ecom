@@ -31,13 +31,9 @@ public class CartServiceImpl implements CartService {
 
     private User getUser(Long userId) {
 
-        return userRepository.findById(userId)
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "User not found"
-                        )
-                );
+        return userRepository
+                .findById(userId)
+                .orElseThrow(() ->new ResponseStatusException(HttpStatus.NOT_FOUND,"User not found"));
     }
 
     private Product getProduct(Long productId) {
